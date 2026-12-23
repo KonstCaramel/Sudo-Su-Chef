@@ -141,7 +141,7 @@ let shots = [];
 const dropShots = () => { shots.forEach(x => URL.revokeObjectURL(x.url)); shots = []; };
 function handInView() {
   const d = draft;
-  main.innerHTML = `<section class="import wrap" id="drop"><h1>מתכון חדש</h1><p>${canImg ? 'כתבי, הדביקי או צלמי. גם כתב יד, גם "קצת מזה ומזה".' : 'כתבי או הדביקי מתכון, כמו שהוא.'}</p>
+  main.innerHTML = `<section class="import wrap" id="drop"><h1>מתכון חדש</h1><p>${canImg ? 'כתבי, הדביקי או צלמי. גם כתב יד, גם "קצת מזה ומזה".' : 'כתבי או הדביקי מתכון, כמו שהוא.'}</p>${sample ? '' : '<p class="note" style="margin-bottom:18px">קריאת תמונות והשלמת כמויות עוד לא פעילות: חסר לאתר מפתח של Claude.</p>'}
   <textarea id="paste" rows="7" aria-label="טקסט המתכון" placeholder="לדוגמה: מטגנים בצל עם קצת שמן, מוסיפים כוס עדשים ומכסים במים…" ${busy ? 'disabled' : ''}>${esc(d.paste)}</textarea>
   ${canImg ? `<div class="shots">${shots.map((x, i) => `<figure><img src="${x.url}" alt="עמוד ${i + 1}">${busy ? '' : `<button data-unshot="${i}" aria-label="הסרת תמונה ${i + 1}">×</button>`}</figure>`).join('')}${busy || shots.length >= maxImg ? '' : `<button class="addshot" data-act="pickscan">${shots.length ? 'עוד עמוד' : 'הוספת תמונות'}</button>`}</div><input id="scan" type="file" accept="image/*" multiple hidden>` : ''}
   ${busy ? `<p class="stage-note" role="status">${busy === 'import' ? 'קוראת וממירה לכמויות מדויקות. זה לוקח עד דקה.' : 'מחשבת ערכים תזונתיים למצרכים חדשים.'}</p><button class="link" data-act="stop">עצירה</button>` : `<div class="row"><button class="btn big" data-act="import">${sample ? 'לתמלל את המתכון' : 'לסדר את המתכון'}</button><button class="link" data-act="manual">או למלא טופס ידנית</button></div>`}</section>`;
