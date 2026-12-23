@@ -6,4 +6,5 @@ const r = await fetch(`https://api.cloudflare.com/client/v4/zones?name=${encodeU
 const body = await r.json(), id = body.result?.[0]?.account?.id;
 if (!r.ok) throw new Error(`Cloudflare refused the token (${r.status}): ${body.errors?.map(e => e.message).join(', ')}`);
 if (!/^[0-9a-f]{32}$/.test(id ?? '')) throw new Error(`The token cannot see ${domain}. It needs Zone > Zone > Read for this domain.`);
+console.log(`::add-mask::${id}`);
 appendFileSync(out, `CLOUDFLARE_ACCOUNT_ID=${id}\n`);

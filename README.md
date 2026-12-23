@@ -6,7 +6,7 @@ It is a web app on Cloudflare Workers. The data lives in a Cloudflare D1 databas
 
 ## First-time setup
 
-1. **Make this repository private**: Settings > General > Danger Zone. Backups are stored here, so the deploy refuses to run while it is public.
+1. **This repository is public**, so keep it to code: no recipes, photos, keys or backups.
 2. **Cloudflare**: create a free account and turn on two-factor sign-in. Buy the domain under Domain Registration.
 3. **Cloudflare API token**: My Profile > API Tokens > Create Token > Custom token, with
    - Account, Workers Scripts, Edit
@@ -40,16 +40,11 @@ Merge to `main`. GitHub runs the tests, saves a backup, updates the database and
 ## Keeping the data safe
 
 - The database records every earlier version of a recipe by itself (triggers in `migrations/0001_tables.sql`). Deleted recipes can be restored on the site, and photos are never deleted.
-- A backup is kept for 30 days before each deploy, and one every week for 60 days, under Actions > the run > Artifacts.
+- Before each deploy and once a week, the whole database is copied to a new one in the same Cloudflare account, named `kitchen-backup-<date>`, and checked. The newest five are kept. Cloudflare can also rewind the live database (D1 Time Travel).
+- For a copy outside Cloudflare, use "הורדת עותק" on the site.
 - A test refuses any migration that drops a table or deletes rows. Change the database only by adding a new file to `migrations/`; never edit an old one.
 
-To restore a backup, load it into a **new** database and check it before switching:
-
-```
-npx wrangler d1 create kitchen-restored
-gunzip backup.sql.gz
-npx wrangler d1 execute kitchen-restored --remote --file backup.sql
-```
+To restore, put the backup's name and id in place of `kitchen` in `scripts/prepare.mjs`, or export it and load it into a new database. Check it before switching.
 
 ## Layout
 
