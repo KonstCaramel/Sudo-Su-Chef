@@ -19,8 +19,7 @@ It is a web app on Cloudflare Workers. The data lives in a Cloudflare D1 databas
    | Kind | Name | Value |
    |---|---|---|
    | Secret | `CLOUDFLARE_API_TOKEN` | the token from step 3 |
-   | Secret | `CLOUDFLARE_ACCOUNT_ID` | shown on the Workers & Pages page |
-   | Secret | `ANTHROPIC_API_KEY` | the key from step 4 |
+   | Secret | `ANTHROPIC_API_KEY` | the key from step 4. Can be added later; until then everything but transcription and questions works |
    | Secret | `SETUP_CODE` | at least 16 random letters and digits; keep a copy in a password manager |
 
 6. **Deploy**: Actions > Deploy > Run workflow, and tick "First deploy". Only this once.
