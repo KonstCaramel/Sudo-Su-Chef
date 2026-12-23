@@ -20,7 +20,7 @@ It is a web app on Cloudflare Workers. The data lives in a Cloudflare D1 databas
    |---|---|---|
    | Secret | `CLOUDFLARE_API_TOKEN` | the token from step 3 |
    | Secret | `ANTHROPIC_API_KEY` | the key from step 4. Can be added later; until then everything but transcription and questions works |
-   | Secret | `SETUP_CODE` | at least 16 random letters and digits; keep a copy in a password manager |
+   | Secret | `SETUP_CODE` | at least 8 letters and digits, used once for the first device |
 
 6. **Deploy**: Actions > Deploy > Run workflow, and tick "First deploy". Only this once.
 7. Open https://flotz-chef.party, enter `SETUP_CODE` and name the device. Add every other device from "מכשירים וגיבוי" at the foot of the site.
@@ -35,7 +35,7 @@ Merge to `main`. GitHub runs the tests, saves a backup, updates the database and
 
 - Every request, including for the site's own files, needs an approved device. An unknown one sees only a code form.
 - A code works once and for 15 minutes. The device then holds a random key in a cookie; the database stores only its hash.
-- Any approved device can remove another. If all are lost, `SETUP_CODE` adds a new one. To replace it, change the secret and deploy.
+- Any approved device can remove another. `SETUP_CODE` works only while no device is connected, with ten guesses an hour. If all devices are lost, run Deploy by hand with "Disconnect every device" ticked, then use it again.
 
 ## Keeping the data safe
 

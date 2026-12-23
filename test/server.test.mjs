@@ -30,6 +30,7 @@ before(async () => {
   server = spawn('npx', ['wrangler', 'dev', '--port', PORT, '--var', `SETUP_CODE:${SETUP}`, '--var', 'ANTHROPIC_API_KEY:test-key', '--var', 'ANTHROPIC_BASE_URL:http://localhost:8792'], { cwd: dir, detached: true, stdio: 'pipe', env });
   let log = ''; server.stdout.on('data', d => log += d); server.stderr.on('data', d => log += d);
   for (let i = 0; ; i++) { try { await fetch(URL_ + '/'); break; } catch { if (i > 60) throw new Error(log); await new Promise(r => setTimeout(r, 500)); } }
+  assert.equal((await pair('WRONG')).status, 403);
   mine = (await pair(SETUP, 'first')).cookie;
 }, { timeout: 60000 });
 after(() => { try { process.kill(-server.pid); } catch {} fake.close(); rmSync(tmp, { recursive: true, force: true }); });
@@ -50,8 +51,11 @@ test('codes: wrong is refused, an invite works once, an expired one does not', a
   assert.equal((await pair(code)).status, 403);
   const late = (await (await call('/api/devices/invite', { method: 'POST', cookie: mine })).json()).code; sql('UPDATE codes SET expires = 1'); assert.equal((await pair(late)).status, 403);
 });
+test('the setup code works only for the first device', async () => {
+  assert.ok(mine); assert.equal((await pair(SETUP)).status, 403);
+});
 test('a removed device is locked out', async () => {
-  const x = (await pair(SETUP, 'lost')).cookie, { me } = await (await call('/api/devices', { cookie: x })).json();
+  const { code } = await (await call('/api/devices/invite', { method: 'POST', cookie: mine })).json(), x = (await pair(code, 'lost')).cookie, { me } = await (await call('/api/devices', { cookie: x })).json();
   await call('/api/devices/' + me, { method: 'DELETE', cookie: mine });
   assert.equal((await call('/api/docs', { cookie: x })).status, 401);
 });
@@ -88,6 +92,12 @@ test('a photo survives, and a backup file restores everything into an empty data
   wrangler(fresh, 'd1', 'execute', 'DB', '--local', '--file', join(dir, 'backup.sql'));
   assert.deepEqual(sql(all, fresh), sql(all));
   assert.ok(Math.max(...readFileSync(join(dir, 'backup.sql'), 'utf8').split('\n').map(l => l.length)) < 100000, 'Cloudflare refuses statements over 100 KB');
+});
+test('with no devices, guessing the setup code is cut off', async () => {
+  sql('DELETE FROM devices'); sql('DELETE FROM setup_guesses');
+  for (let i = 0; i < 10; i++) assert.equal((await pair('GUESS' + i)).status, 403);
+  assert.equal((await pair(SETUP)).status, 429);
+  sql('DELETE FROM setup_guesses'); assert.equal((await pair(SETUP)).status, 200);
 });
 test('no migration can throw data away', () => {
   for (const f of readdirSync('migrations')) assert.doesNotMatch(readFileSync('migrations/' + f, 'utf8').replace(/--.*$/gm, ''), /\b(DROP\s+(TABLE|COLUMN|TRIGGER)|DELETE\s+FROM|TRUNCATE|REPLACE\s+INTO)\b/i, f);

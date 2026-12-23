@@ -1,6 +1,6 @@
 // Which devices may use the site. A device proves itself once with a one-time code
 // and then holds a long random key in a cookie that page scripts cannot read.
-const COOKIE = '__Host-device', YEAR = 34560000, DAY = 864e5, MAX_DEVICES = 8;
+const COOKIE = '__Host-device', YEAR = 34560000, DAY = 864e5, MAX_DEVICES = 8, MAX_GUESSES = 10;
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const random = n => { let s = ''; while (s.length < n) for (const b of crypto.getRandomValues(new Uint8Array(n))) if (b < 248 && s.length < n) s += ALPHABET[b % 31]; return s; };
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -19,13 +19,19 @@ export async function current(req, env) {
 
 export async function pair(env, { code, name }) {
   const c = norm(code), h = await hash(c), setup = norm(env.SETUP_CODE);
-  // The setup code lives only in GitHub's secrets. It adds the first device, and is the way back in if all are lost.
-  let ok = setup.length >= 16 && h === await hash(setup);
-  if (!ok) ok = !!(await env.DB.prepare('DELETE FROM codes WHERE hash = ? AND expires > ? RETURNING hash').bind(h, Date.now()).first());
+  // The setup code lives in GitHub's secrets. It adds the first device and then stops working,
+  // and it allows only a few wrong guesses an hour, so it need not be strong.
+  const first = !(await env.DB.prepare('SELECT 1 FROM devices LIMIT 1').first());
+  let ok = false;
+  if (first) {
+    const { n } = await env.DB.prepare('INSERT INTO setup_guesses VALUES (?, 1) ON CONFLICT (hour) DO UPDATE SET n = n + 1 RETURNING n').bind(Math.floor(Date.now() / 36e5)).first();
+    if (n > MAX_GUESSES) return { status: 429, error: 'too_many_guesses' };
+    ok = setup.length >= 8 && h === await hash(setup);
+  } else ok = !!(await env.DB.prepare('DELETE FROM codes WHERE hash = ? AND expires > ? RETURNING hash').bind(h, Date.now()).first());
   if (!ok) return { status: 403, error: 'bad_code' };
   const key = random(40), now = Date.now();
   const r = await env.DB.prepare('INSERT INTO devices (id, hash, name, created, seen) SELECT ?, ?, ?, ?, ? WHERE (SELECT count(*) FROM devices) < ?')
-    .bind(random(10), await hash(key), String(name || '').trim().slice(0, 40) || 'מכשיר', now, now, MAX_DEVICES).run();
+    .bind(random(10), await hash(key), String(name || '').trim().slice(0, 40) || 'מכשיר', now, now, first ? 1 : MAX_DEVICES).run();
   return r.meta.changes ? { cookie: cookie(key, YEAR) } : { status: 409, error: 'too_many' };
 }
 
