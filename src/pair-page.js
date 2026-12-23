@@ -1,0 +1,9 @@
+// The only thing an unknown device ever sees.
+export const pairPage = nonce => `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>כניסה</title>
+<style nonce="${nonce}">:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;background:light-dark(#f3f5ee,#252a26);color:light-dark(#3d443b,#e6eae0);font:17px/1.6 "Arial Rounded MT Bold",Arial,sans-serif}form{width:min(330px,86vw);display:grid;gap:14px;text-align:center}h1{font-size:28px;font-weight:400;margin:0}p{margin:0}label{text-align:start}input,button{font:inherit;box-sizing:border-box;width:100%;height:50px;border-radius:99px;border:1px solid light-dark(#dbe2d2,#454e46);padding:0 20px;background:light-dark(#fff,#2e342f);color:inherit}#code{direction:ltr;text-align:center;letter-spacing:2px}button{background:#5b7956;color:#fff;border:0}#msg{min-height:1.6em}</style></head>
+<body><form id="f"><h1>המכשיר הזה עוד לא מחובר</h1><p>הקוד נמצא במכשיר מחובר, תחת "מכשירים וגיבוי".</p>
+<label>קוד<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+<label>שם המכשיר<input id="name" maxlength="40" placeholder="הטלפון שלי" required></label>
+<button>חיבור</button><p id="msg" role="status"></p></form>
+<script nonce="${nonce}">const $=i=>document.getElementById(i);if(location.hash.length>1&&location.pathname==='/pair')$('code').value=decodeURIComponent(location.hash.slice(1));
+$('f').onsubmit=async e=>{e.preventDefault();$('msg').textContent='';try{const r=await fetch('/api/pair',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:$('code').value,name:$('name').value})});if(r.ok)return location.replace('/');$('msg').textContent=r.status===409?'יש כבר יותר מדי מכשירים. צריך להסיר אחד קודם.':'הקוד לא נכון או שפג תוקפו.'}catch{$('msg').textContent='אין חיבור לאינטרנט.'}}</script></body></html>`;
