@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>המטבח שלי</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b7956">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="skins/fine-dining/skin.css" id="skin-css">
+</head>
+<body>
+<header class="top wrap">
+  <button class="brand" data-go="recipes">המטבח שלי</button>
+  <nav aria-label="ראשי">
+    <button data-go="recipes">מתכונים</button>
+    <button data-go="pantry">מה יש בבית</button>
+    <button data-go="edit">מתכון חדש</button>
+  </nav>
+</header>
+<main id="main"><p class="wrap pad">פותחת את ספר המתכונים…</p></main>
+<footer class="foot wrap"><a class="link" href="settings.html">מכשירים וגיבוי</a><label id="foot" hidden>סגנון<select id="skin"></select></label></footer>
+<div id="cook"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="server.js"></script>
+<script src="skins.js"></script>
+<script src="skins/fine-dining/skin.js"></script>
+<script src="icons.js"></script>
+<script src="foods.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

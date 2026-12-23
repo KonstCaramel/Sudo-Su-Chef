@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kitchen",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  // run_worker_first: even the page's own files are refused to an unknown device
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
+  // scripts/prepare.mjs fills in the real id when GitHub deploys
+  "d1_databases": [{ "binding": "DB", "database_name": "kitchen", "database_id": "local", "migrations_dir": "migrations" }],
+  "observability": { "enabled": true }
+}
