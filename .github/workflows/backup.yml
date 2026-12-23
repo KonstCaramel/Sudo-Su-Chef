@@ -25,7 +25,7 @@ jobs:
       - run: node scripts/prepare.mjs
         env:
           FIRST_DEPLOY: "${{ inputs.first_deploy && 'yes' || 'no' }}"
-          DOMAIN: "${{ vars.DOMAIN }}"
+          DOMAIN: flotz-chef.party
       - run: scripts/backup.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with: { name: weekly, path: backup.sql.gz, retention-days: 60, if-no-files-found: error }

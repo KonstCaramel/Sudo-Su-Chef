@@ -14,7 +14,7 @@ It is a web app on Cloudflare Workers. The data lives in a Cloudflare D1 databas
    - Zone, Workers Routes, Edit
    - Zone, Zone, Read
 4. **Claude API key**: create one at platform.claude.com, add credit and set a monthly spend limit.
-5. **GitHub**: Settings > Secrets and variables > Actions.
+5. **GitHub**: Settings > Secrets and variables > Actions. The domain is set in `.github/workflows/`.
 
    | Kind | Name | Value |
    |---|---|---|
@@ -22,10 +22,9 @@ It is a web app on Cloudflare Workers. The data lives in a Cloudflare D1 databas
    | Secret | `CLOUDFLARE_ACCOUNT_ID` | shown on the Workers & Pages page |
    | Secret | `ANTHROPIC_API_KEY` | the key from step 4 |
    | Secret | `SETUP_CODE` | at least 16 random letters and digits; keep a copy in a password manager |
-   | Variable | `DOMAIN` | the domain, for example `example.com` |
 
 6. **Deploy**: Actions > Deploy > Run workflow, and tick "First deploy". Only this once.
-7. Open the domain, enter `SETUP_CODE` and name the device. Add every other device from "מכשירים וגיבוי" at the foot of the site.
+7. Open https://flotz-chef.party, enter `SETUP_CODE` and name the device. Add every other device from "מכשירים וגיבוי" at the foot of the site.
 
 ## Changing the site
 
