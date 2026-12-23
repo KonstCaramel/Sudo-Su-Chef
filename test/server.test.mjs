@@ -59,6 +59,10 @@ test('a removed device is locked out', async () => {
   await call('/api/devices/' + me, { method: 'DELETE', cookie: mine });
   assert.equal((await call('/api/docs', { cookie: x })).status, 401);
 });
+test('plain http is sent to https', async () => {
+  const { default: w } = await import('../src/worker.js'), r = await w.fetch(new Request('http://flotz-chef.party/pair?x=1'), {});
+  assert.equal(r.status, 301); assert.equal(r.headers.get('location'), 'https://flotz-chef.party/pair?x=1');
+});
 test('another website cannot write with her cookie', async () => {
   for (const origin of ['https://evil.example', null]) assert.equal((await call('/api/docs/recipes/x', { method: 'PUT', cookie: mine, origin, body: { title: 'x' } })).status, 403);
 });

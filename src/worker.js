@@ -45,6 +45,7 @@ async function photo(env, id) {
 
 async function handle(req, env) {
   const url = new URL(req.url), read = req.method === 'GET' || req.method === 'HEAD';
+  if (url.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(url.hostname)) { url.protocol = 'https:'; return new Response(null, { status: 301, headers: { location: url.href } }); }
   if (!read && req.headers.get('origin') !== url.origin) return bad('origin', 403);
   if (url.pathname === '/api/pair' && req.method === 'POST') {
     const r = await devices.pair(env, await req.json().catch(() => ({})));
