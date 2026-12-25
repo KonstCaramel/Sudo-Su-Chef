@@ -18,11 +18,11 @@ const byId = id => recipes.find(r => r.id === id);
 const memo = new WeakMap();
 const info = r => { let a = memo.get(r); if (!a || a.l !== learned) memo.set(r, a = { l: learned, ...analyze(r, learned) }); return a; };
 const tags = a => { const t = [a.vegan ? 'טבעוני' : a.fish ? 'עם דגים' : a.veg ? 'צמחוני' : '', a.protein ? 'עתיר חלבון' : '', a.unknown.length ? 'ניתוח חלקי' : ''].filter(Boolean); return t.length ? `<p class="tags">${t.join(', ')}</p>` : ''; };
-// Letters beside a dish, as printed menus do; the key under the list doubles as the filter
-const MARKS = [['vegan', 'ט', 'טבעוני'], ['fish', 'ד', 'עם דגים'], ['protein', 'ח', 'עתיר חלבון'], ['veg', 'צ', 'צמחוני']];
-const marks = a => MARKS.filter(([k]) => a[k] && !(k === 'veg' && a.vegan)).map(([, m, t]) => `<abbr title="${t}">${m}</abbr>`).join(' ');
+const KINDS = [['vegan', 'טבעוני'], ['fish', 'עם דגים'], ['veg', 'צמחוני'], ['protein', 'עתיר חלבון']];
+const kinds = a => KINDS.filter(([k]) => a[k] && !(k === 'veg' && a.vegan)).map(x => x[1]);
 const g = (v, i) => v >= 10 || i === 0 ? Math.round(v) : Math.round(v * 10) / 10;
-const photo = r => r.photo ? `<img class="pic" src="/_blob/${esc(encodeURIComponent(r.photo))}" alt="" loading="lazy">` : Skins.current?.art?.(r, info(r).items) || '';
+const photoUrl = r => r.photo ? '/_blob/' + encodeURIComponent(r.photo) : '';
+const photo = r => Skins.current?.art ? Skins.current.art(r, info(r).items, esc(photoUrl(r))) : r.photo ? `<img class="pic" src="${esc(photoUrl(r))}" alt="" loading="lazy">` : '';
 
 /* ---------- views ---------- */
 function go(v, push = true) { view = v; busy = ''; if (push) { const h = '#' + (v.startsWith('r-') || ['recipes', 'pantry', 'edit'].includes(v) ? v : 'recipes'); if (location.hash !== h) location.hash = h; } render(); scrollTo(0, 0); }
@@ -41,18 +41,18 @@ const needs = r => [...new Set(info(r).items.filter(p => !p.optional && p.key !=
 function pickNow() { const m = nowMeal(), miss = r => Object.values(pantry).some(Boolean) ? needs(r).filter(k => !has(k)).length : 0; return recipes.filter(r => info(r).fit && info(r).meals.includes(m)).sort((a, b) => miss(a) - miss(b) || (a.last || 0) - (b.last || 0))[0]; }
 function homeView() {
   const c = cook && byId(cook.id), p = !c && pickNow();
-  const today = c ? `<p class="when">הסיר עוד על האש</p><button class="name" data-act="resume">${esc(c.title)}</button>` : p ? `<p class="when">${{ breakfast: 'הבוקר', lunch: 'הצהריים', dinner: 'הערב', snack: 'אחר הצהריים' }[nowMeal()]}</p><button class="name" data-go="r-${esc(p.id)}">${esc(p.title)}</button><p class="desc">${mainOf(p)}</p>` : '';
-  main.innerHTML = `<section class="cover">${Skins.current?.hero || ''}<h1>המטבח שלי</h1></section>
-  <section class="wrap pad">${noteBar()}${recipes.length ? `${today ? `<div class="today">${today}</div>` : ''}${mealTabs()}<div id="list" class="menu"></div>${legend()}<details class="find" ${filt.q || filt.cat || filt.sort !== 'new' ? 'open' : ''}><summary>חיפוש וסידור</summary><div class="tools"><input id="q" type="search" placeholder="שם או מצרך" aria-label="חיפוש" value="${esc(filt.q)}"><select id="cat" aria-label="קטגוריה"><option value="">כל הקטגוריות</option>${CATS.map(x => `<option ${filt.cat === x ? 'selected' : ''}>${x}</option>`).join('')}</select><select id="sort" aria-label="סידור">${[['new', 'החדשים קודם'], ['protein', 'הכי הרבה חלבון'], ['kcal', 'הכי מעט קלוריות'], ['fiber', 'הכי הרבה סיבים'], ['fast', 'הכי מהירים'], ['old', 'מזמן לא בישלתי']].map(([k, t]) => `<option value="${k}" ${filt.sort === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div></details>` : `<div class="empty"><p class="desc">התפריט עוד ריק.</p><button class="name" data-go="edit">להוסיף מתכון ראשון</button></div>`}</section>`;
+  const t = c || p, when = c ? 'הסיר עוד על האש' : 'הצעה ' + { breakfast: 'לבוקר', lunch: 'לצהריים', dinner: 'לערב', snack: 'לאחר הצהריים' }[nowMeal()];
+  const today = t ? `<section class="today wrap"><div><h1><button class="name" ${c ? 'data-act="resume"' : `data-go="r-${esc(t.id)}"`}>${esc(t.title)}</button></h1><p class="when">${when}</p><p class="desc">${mainNames(t)}</p><button class="btn big" ${c ? 'data-act="resume"' : `data-go="r-${esc(t.id)}"`}>${c ? 'להמשיך לבשל' : 'למתכון'}</button></div>${photo(t)}</section>` : '';
+  main.innerHTML = `${today}<section class="wrap pad">${noteBar()}${recipes.length ? `<div class="bar">${mealTabs()}<div class="tools"><input id="q" type="search" placeholder="חיפוש לפי שם או מצרך" aria-label="חיפוש" value="${esc(filt.q)}"><details class="find" ${filt.cat || filt.diet || filt.sort !== 'new' ? 'open' : ''}><summary>סינון וסידור</summary><div>${kindPick()}<select id="cat" aria-label="קטגוריה"><option value="">כל הקטגוריות</option>${CATS.map(x => `<option ${filt.cat === x ? 'selected' : ''}>${x}</option>`).join('')}</select><select id="sort" aria-label="סידור">${[['new', 'החדשים קודם'], ['protein', 'הכי הרבה חלבון'], ['kcal', 'הכי מעט קלוריות'], ['fiber', 'הכי הרבה סיבים'], ['fast', 'הכי מהירים'], ['old', 'מזמן לא בישלתי']].map(([k, t]) => `<option value="${k}" ${filt.sort === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div></details></div></div><div id="list" class="menu"></div>` : `<div class="empty"><h1>עוד אין כאן מתכונים</h1><button class="btn big" data-go="edit">להוסיף מתכון ראשון</button></div>`}</section>`;
   if (recipes.length) homeList();
 }
 const mealTabs = () => `<div class="tabs" role="group" aria-label="ארוחה">${[['', 'הכול'], ...Object.entries(MEALS)].map(([k, t]) => `<button data-meal="${k}" aria-pressed="${filt.meal === k}">${t}</button>`).join('')}</div>`;
-const legend = () => `<div class="legend" role="group" aria-label="סינון">${MARKS.map(([k, m, t]) => `<button data-diet="${k}" aria-pressed="${filt.diet === k}"><i>${m}</i> ${t}</button>`).join('')}</div>`;
-// Main ingredients, biggest first, each with its picture
-const mainOf = r => [...new Map([...info(r).items].filter(p => p.food && !STAPLES.includes(p.key)).sort((x, y) => (y.grams || 0) - (x.grams || 0)).map(p => [p.key, p.food])).values()].slice(0, 5).map(f => `<span class="in">${Icons.of(f)}${esc(f.key)}</span>`).join(' ');
+const kindPick = () => `<select class="kind" aria-label="סוג"><option value="">כל הסוגים</option>${KINDS.map(([k, t]) => `<option value="${k}" ${filt.diet === k ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+// Main ingredients, biggest first
+const mainNames = r => esc([...new Set([...info(r).items].filter(p => p.food && !STAPLES.includes(p.key)).sort((x, y) => (y.grams || 0) - (x.grams || 0)).map(p => p.key))].slice(0, 5).join(', '));
 // The figure where a menu prints the price: whatever the list is sorted by, otherwise calories
 const figure = r => { const n = info(r).per; return filt.sort === 'protein' ? `${g(n[1])} גרם חלבון` : filt.sort === 'fiber' ? `${g(n[3])} גרם סיבים` : filt.sort === 'fast' && r.minutes ? `${r.minutes} דק'` : `${g(n[0], 0)} קק"ל`; };
-const card = (r, extra = '') => `<button class="dish" data-go="r-${esc(r.id)}">${photo(r)}<span class="line"><b>${esc(r.title)}</b><span class="marks">${marks(info(r))}</span><span class="num">${esc(figure(r))}</span></span><span class="desc">${mainOf(r)}</span>${extra}</button>`;
+const card = (r, extra = '') => `<button class="dish" data-go="r-${esc(r.id)}">${photo(r)}<span class="txt"><b>${esc(r.title)}</b><span class="desc">${esc([...kinds(info(r)), figure(r)].join(', '))}</span>${extra}</span></button>`;
 // One heading per meal. Without a tab each dish appears once, under its main meal.
 const byMeal = (L, get, extra) => Object.entries(MEALS).filter(([k]) => !filt.meal || k === filt.meal).map(([k, t]) => { const D = L.filter(x => { const m = info(get(x)).meals; return filt.meal ? m.includes(k) : m[0] === k; }); return D.length ? `<section class="meal"><h2>${t}</h2><div class="dishes">${D.map(x => card(get(x), extra?.(x))).join('')}</div></section>` : ''; }).join('');
 const split = (L, get, extra, none) => { const yes = L.filter(x => info(get(x)).fit), no = L.filter(x => !info(get(x)).fit), n = byMeal(no, get, extra); return (byMeal(yes, get, extra) || none) + (n ? `<details class="out" ${filt.out ? 'open' : ''}><summary>מחוץ להעדפות שלך: בשר, גבינות וביצים</summary>${n}</details>` : ''); };
@@ -67,7 +67,7 @@ function homeList() {
 /* ---------- pantry ---------- */
 const has = k => pantry[k] === true || (filt.staples && STAPLES.includes(k));
 function pantryView() {
-  main.innerHTML = `<section class="wrap pad">${noteBar()}<div class="head"><h1>מה יש בבית</h1><p class="desc">סמני מה יש במקרר ובמזווה, והתפריט יתאים את עצמו.</p></div><div class="two"><div><div class="tools" style="margin-bottom:4px"><input id="pq" type="search" placeholder="חיפוש מצרך" aria-label="חיפוש מצרך" value="${esc(filt.pq)}"></div><div class="row"><label class="check"><input id="staples" type="checkbox" ${filt.staples ? 'checked' : ''}>תמיד יש לי מלח, פלפל, שמן ומים</label><button class="link" data-act="clearpantry">ניקוי הסימונים</button></div><div id="shelves"></div></div><div id="sugbox"><h2>אפשר להכין</h2>${mealTabs()}<div id="sug" class="sug"></div>${legend()}</div></div><button class="btn jump" id="jump" data-act="jump" hidden></button></section>`;
+  main.innerHTML = `<section class="wrap pad">${noteBar()}<div class="head"><h1>מה יש בבית</h1><p class="desc">סמני מה יש במקרר ובמזווה, והתפריט יתאים את עצמו.</p></div><div class="two"><div><div class="tools" style="margin-bottom:4px"><input id="pq" type="search" placeholder="חיפוש מצרך" aria-label="חיפוש מצרך" value="${esc(filt.pq)}"></div><div class="row"><label class="check"><input id="staples" type="checkbox" ${filt.staples ? 'checked' : ''}>תמיד יש לי מלח, פלפל, שמן ומים</label><button class="link" data-act="clearpantry">ניקוי הסימונים</button></div><div id="shelves"></div></div><div id="sugbox"><h2>אפשר להכין</h2>${kindPick()}${mealTabs()}<div id="sug" class="sug"></div></div></div><button class="btn jump" id="jump" data-act="jump" hidden></button></section>`;
   shelves(); suggest();
 }
 const mine = () => { const m = new Map(); for (const r of recipes) for (const p of info(r).items) if (!m.has(p.key)) m.set(p.key, p.food?.group || 'אחר'); return m; };
@@ -111,7 +111,7 @@ const gaps = a => [a.unknown.length ? `<p class="note warn" style="margin-bottom
 function recipeView(r) {
   if (!r) { main.innerHTML = '<section class="wrap pad empty"><h2>המתכון לא נמצא</h2><button class="btn" data-go="recipes">לכל המתכונים</button></section>'; return; }
   const a = info(r), base = +r.servings || 1; if (serv?.id !== r.id) serv = { id: r.id, n: base };
-  main.innerHTML = `<section class="rhead wrap ${photo(r) ? 'shot' : ''}"><div><h1>${esc(r.title)}</h1><p class="meta">${[a.meals.map(m => MEALS[m]).join(' או '), r.category, r.minutes ? r.minutes + ' דקות' : '', base + ' מנות', r.cooked ? r.cooked === 1 ? 'בושל פעם אחת' : `בושל ${r.cooked} פעמים` : ''].filter(Boolean).map(esc).join(' · ')}</p>${tags(a)}<div class="row"><button class="btn big" data-act="cook">מתחילים לבשל</button><button class="link" data-act="edit">עריכה</button></div></div>${photo(r)}</section>
+  main.innerHTML = `<section class="rhead wrap ${photo(r) ? 'shot' : ''}"><div><h1>${esc(r.title)}</h1><p class="meta">${[a.meals.map(m => MEALS[m]).join(' או '), r.category, r.minutes ? r.minutes + ' דקות' : '', base + ' מנות', r.cooked ? r.cooked === 1 ? 'בושל פעם אחת' : `בושל ${r.cooked} פעמים` : ''].filter(Boolean).map(esc).join(', ')}</p>${tags(a)}<div class="row"><button class="btn big" data-act="cook">מתחילים לבשל</button><button class="link" data-act="edit">עריכה</button></div></div>${photo(r)}</section>
   <section class="wrap pad">${noteBar()}<div class="two card2"><div><div class="row" style="justify-content:space-between"><h2>מצרכים</h2><span class="stepper"><button data-act="less" aria-label="פחות מנות">−</button><output>${serv.n} מנות</output><button data-act="more" aria-label="יותר מנות">+</button></span></div><ul class="ings">${ingList(r, serv.n / base, a)}</ul></div>
   <div><h2 style="margin-bottom:16px">הכנה</h2><ol class="steps">${stepsOf(r.steps).map(s => `<li>${esc(s)}</li>`).join('') || '<p>עוד לא נכתבו שלבי הכנה.</p>'}</ol>${r.notes ? `<p class="note" style="white-space:pre-wrap">${esc(r.notes)}</p>` : ''}</div></div>
   <div class="sec facts"><h2>ערכים תזונתיים למנה</h2>${gaps(a)}${nutrition(a)}</div>
@@ -322,7 +322,6 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.act) act[d.act]?.(b);
   else if (d.go) { if (d.go === 'edit' && draft?.id) { draft = null; ls.set('draft', null); } go(d.go); }
-  else if (d.diet) { filt.diet = filt.diet === d.diet ? '' : d.diet; document.querySelectorAll('[data-diet]').forEach(x => x.setAttribute('aria-pressed', x.dataset.diet === filt.diet)); view === 'pantry' ? suggest() : homeList(); }
   else if ('meal' in d) { filt.meal = d.meal; document.querySelectorAll('[data-meal]').forEach(x => x.setAttribute('aria-pressed', x.dataset.meal === filt.meal)); view === 'pantry' ? suggest() : homeList(); }
   else if (d.setmeal) { const M = analyze(draft, allFoods()).meals; draft.meals = M.includes(d.setmeal) ? M.filter(x => x !== d.setmeal) : [...M, d.setmeal]; if (!draft.meals.length) draft.meals = null; keep(); live(); }
   else if (d.pan) { const on = !pantry[d.pan]; b.setAttribute('aria-pressed', on); savePantry({ [d.pan]: on }); suggest(); }
@@ -339,6 +338,7 @@ document.addEventListener('input', e => {
     const x = lineInfo(t.value), li = t.closest('li'); li.querySelector('.i').innerHTML = x.ic; li.querySelector('.w').innerHTML = x.was; li.querySelector('.gr').innerHTML = x.gr; live();
   } else if (t.dataset.f && draft) { draft[t.dataset.f] = t.value; keep(); if (['ing', 'servings', 'diet', 'title', 'category'].includes(t.dataset.f)) live(); }
   else if (t.id === 'paste') { draft.paste = t.value; keep(); } else if (t.id === 'q') { filt.q = t.value; homeList(); } else if (t.id === 'cat') { filt.cat = t.value; homeList(); } else if (t.id === 'sort') { filt.sort = t.value; homeList(); }
+  else if (t.classList.contains('kind')) { filt.diet = t.value; view === 'pantry' ? suggest() : homeList(); }
   else if (t.id === 'pq') { filt.pq = t.value; shelves(); } else if (t.id === 'staples') { filt.staples = t.checked; ls.set('staples', t.checked); shelves(); suggest(); }
   else if (t.dataset.have) { cook.have[t.dataset.have] = t.checked; saveCook(); } else if (t.id === 'cnote') { cook.note = t.value; saveCook(); }
 });

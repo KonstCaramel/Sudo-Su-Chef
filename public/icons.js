@@ -321,5 +321,6 @@ const ICON_OF = {"מים":"droplet",
 const ICON_GROUP = {"ירקות":"leafy-green","פירות":"green-apple","דגנים":"grains","קטניות":"chickpeas","מוצרי חלב":"glass-of-milk","תחליפי חלב":"nutmilk","ביצים":"egg","בשר ועוף":"cut-of-meat","דגים":"fish","אגוזים וזרעים":"almond","שמנים ורטבים":"oil","תבלינים":"spice","מתוקים":"syrup","אפייה":"baking","אחר":"basket"};
 const Icons = {
   start() { const d = document.createElement('div'); d.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + Object.entries(ICON_ART).map(([k, b]) => '<symbol id="i-' + k + '" viewBox="0 0 32 32">' + b + '</symbol>').join('') + '</svg>'; document.body.prepend(d.firstChild); },
-  of(food) { const id = ICON_OF[food?.key] || ICON_GROUP[food?.group] || 'basket'; return '<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; }
+  id: food => ICON_OF[food?.key] || ICON_GROUP[food?.group] || 'basket',
+  of(food) { const id = Icons.id(food); return '<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; }
 };
