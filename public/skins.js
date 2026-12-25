@@ -3,8 +3,8 @@
 // skin.js calls Skins.add({
 //   id, name,              name is shown in the picker, in Hebrew
 //   css,                   path of its stylesheet; it must set every --token listed at the top of base.css
-//   hero,                  HTML for the picture at the top of the home page
-//   art(recipe, items)     HTML for a recipe with no photo, or '' for none
+//   art(recipe, items)     HTML for the picture of a recipe; it gets class "pic" and also handles r.photo.
+//                          Without art, a recipe shows its photo or nothing
 // })
 // Ingredient pictures come from icons.js; a skin styles them through .ic
 // The picker at the foot of the page appears by itself once there are two skins.
