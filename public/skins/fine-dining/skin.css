@@ -1,56 +1,47 @@
-/* Skin: high-end restaurant. Porcelain plates on blue-grey linen, light round lettering, beet as the only accent.
-   The plate is the one decoration: dishes are served on it, and an ingredient she has gets one under it. */
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@300..600&display=swap");
+/* Skin: high-end restaurant, as its printed menu. One quiet column, one ink, no boxes and no decoration. */
+@import url("https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap");
 :root{color-scheme:light dark;
---linen:light-dark(#e3e9ec,#25313a);--porcelain:light-dark(#fcfdfd,#dfe6e9);--well:light-dark(#eff3f5,#cfd8dd);--slate:light-dark(#2d3a44,#e8eef1);--beet:light-dark(#8c3558,#dc9fb5);
---bg:var(--linen);--ink:var(--slate);--soft:light-dark(#52626d,#afbdc6);--card:light-dark(#f6f9fa,#2f3d47);--tint:light-dark(#d5dee3,#33424d);--line:light-dark(#c5d0d6,#465661);
---accent:var(--beet);--good:light-dark(#2f6650,#a3d3bd);--goodbg:var(--tint);--warnbg:light-dark(#f3e3ba,#4c4632);--warnink:var(--ink);
---btn:var(--beet);--onbtn:light-dark(#fff,#33141f);--btnhover:light-dark(#742a48,#ecbccc);--top:var(--bg);--ontop:var(--ink);
---cook:#26333c;--oncook:#eef3f5;--cooksoft:#b3c1ca;--cookline:#485963;--cookbtn:#eef3f5;--oncookbtn:#26333c;
---title:Fredoka,"Varela Round","Arial Rounded MT Bold",Arial,sans-serif;--body:var(--title);--tw:400;--r:16px;--rb:16px}
+--bg:light-dark(#fff,#18231e);--ink:light-dark(#22372f,#e3ebe6);--soft:light-dark(#5d7168,#a0b1a8);--card:var(--bg);--tint:light-dark(#eef3f0,#24332c);--line:light-dark(#c9d4ce,#40544a);
+--accent:var(--ink);--good:var(--ink);--goodbg:var(--tint);--warnbg:light-dark(#f6ecd0,#463f2b);--warnink:var(--ink);
+--btn:light-dark(#22372f,#e3ebe6);--onbtn:light-dark(#fff,#18231e);--btnhover:light-dark(#345045,#fff);--top:var(--bg);--ontop:var(--ink);
+--cook:#22372f;--oncook:#fff;--cooksoft:#b4c4bc;--cookline:#4b6358;--cookbtn:#fff;--oncookbtn:#22372f;
+--title:Alef,Arial,sans-serif;--body:var(--title);--tw:400;--r:10px;--rb:10px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-html{font-synthesis:none}body{font-size:18px;line-height:1.6}
-h1,h1 .name{font-weight:300;font-size:clamp(38px,5.4vw,72px);line-height:1.08}h2{font-size:30px}
-button,summary{border-radius:10px}.btn{border-radius:var(--rb);font-weight:500}.link{font-weight:500}::placeholder{color:var(--soft);opacity:1}
-.top{padding-block:18px}.top nav{gap:28px}.top nav button{padding:4px 0;color:var(--soft)}.top nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px var(--beet);border-radius:2px}
-/* plates */
-.plate{display:block;width:100%;aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 .012em .02em #1d2b3540) drop-shadow(0 .06em .09em #1d2b3526);font-size:200px;overflow:visible}
-.rim{fill:var(--porcelain)}.well{fill:var(--well)}
-span.plate{background:var(--porcelain);padding:9%}.plate img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
-/* tonight's dish */
-.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(16px,3vw,40px) 48px}
-.today .name{text-align:start;text-wrap:balance}.today .when{margin-top:18px;font-size:20px}.today .desc{margin:4px 0 30px;font-size:20px;max-width:26em}
-/* menu: the meal at the side, its dishes beside it */
-.tabs{border:0;gap:4px 30px;margin-bottom:16px}.tabs button{font-size:21px;border-bottom-width:3px;border-radius:2px;padding:4px 0}.tabs button[aria-pressed=true]{border-color:var(--beet)}
-.bar .tools{align-items:center;margin-bottom:0}.bar .tools input{flex:0 1 340px}.find{flex:1 1 200px}.find summary,.out summary{padding:10px 0}.find[open]{flex-basis:100%}.find>div{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}.find select{width:auto}
-.meal{margin-top:64px}.meal>h2{font-size:32px;font-weight:300}
-.dishes{gap:44px 36px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
-.dish .txt{display:block;text-align:center;padding-top:18px}.dish b{display:block;font-size:21px;line-height:1.3;text-wrap:balance}.dish .desc{display:block;font-size:16px;margin-top:4px}.dish .miss,.dish .ok{display:block;margin-top:4px}.dish:hover b{color:var(--beet)}
-@media(min-width:900px){.menu .meal{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px}}
-details.out{border:0;margin-top:56px}
-/* pantry */
-.head{padding-block:8px 34px;max-width:46rem}.head h1{margin-bottom:12px}
-.shelf{border:0;padding:20px 0}.shelf h3{font-size:22px}.shelf>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 8px}
-.word{display:grid;justify-items:center;align-content:start;gap:8px;padding:0;font-size:16px;line-height:1.25;color:var(--soft)}.word .ic{width:76px;height:76px;padding:17px;border-radius:50%;background:transparent}
-.word[aria-pressed=true]{color:var(--ink);font-weight:500}.word[aria-pressed=true] .ic{background:radial-gradient(closest-side,var(--well) 73%,var(--porcelain) 75%);box-shadow:0 0 0 2px var(--beet);animation:serve .22s ease-out}@keyframes serve{from{background-size:0 0;transform:scale(.86)}}
-#sugbox .kind{width:auto;margin:14px 0}.sug .meal{margin:26px 0 0}.sug .meal>h2{font-size:24px;margin-bottom:12px}.sug .dishes{gap:18px;grid-template-columns:minmax(0,1fr)}
-.sug .dish{grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center}.sug .plate{font-size:104px}.sug .dish .txt{text-align:start;padding:0}
-@media(min-width:900px){#sugbox{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:0 12px 20px}}
-.check input{appearance:none;width:26px;height:26px;border:2px solid var(--soft);border-radius:9px;padding:0;background:transparent;display:grid;place-items:center}.check input:checked{background:var(--accent);border-color:var(--accent)}.check input:checked::after{content:"";width:7px;height:12px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;border-radius:2px;transform:rotate(45deg) translate(-1px,-1px)}
+body{font-size:17px;line-height:1.55}
+.wrap{padding-inline:max(36px,calc((100% - 540px)/2))}
+h1{font-size:36px;line-height:1.2}h2,.shelf h3,.ings li.h{font-size:16px;line-height:1.5;color:var(--soft)}
+.settings{max-width:none;margin:0}.btn{font-weight:400}.link{font-weight:400;padding:0}::placeholder{color:var(--soft);opacity:1}summary,.top nav button{border-radius:4px}
+.pad{padding-block:40px 80px}.sec{margin-top:48px}.foot{border:0;justify-content:flex-start;padding-bottom:36px}
+.top{padding-block:28px 12px;gap:0 28px}.brand{font-size:21px}.top nav{gap:28px}.top nav button{padding:0;color:var(--soft)}.top nav button[aria-current=page]{color:var(--ink)}
+/* the menu */
+.resume{display:block;margin-bottom:36px;padding:0;text-align:start}.resume b{display:block;font-weight:400;font-size:22px}
+.meal{margin-top:42px}.meal>h2{margin-bottom:12px}.find+#list>.meal:first-child{margin-top:22px}
+.dishes{display:block}.dish{display:block;margin-bottom:17px;border-radius:4px}.dish b{display:block;font-size:22px;line-height:1.3}.dish .desc{display:block;font-size:16px}.dish .miss,.dish .ok{display:block;color:var(--ink);font-weight:400;font-size:16px}.dish .pic{display:none}.dish:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+details.find summary,details.out summary{padding:8px 0}details.out{border:0;margin-top:40px}.find{margin-bottom:0}.find .tools{padding-top:6px}.tools input{flex:1 1 100%}.tools select{flex:1 1 150px}
+/* what is at home: a list that lights up */
+.head h1{margin-bottom:6px}.head{margin-bottom:28px}
+.shelf{border:0;padding:0;margin-top:30px}.shelf h3{margin-bottom:4px}.shelf>div{display:flex;flex-wrap:wrap;gap:0 26px}
+.word{display:inline-flex;align-items:center;gap:8px;padding:0;color:var(--soft);font-size:18px}.word .ic{width:26px;height:26px;opacity:.45;filter:grayscale(1)}
+.word[aria-pressed=true]{color:var(--ink);font-weight:400}.word[aria-pressed=true] .ic{opacity:1;filter:none}.word[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.sug .meal{margin-top:26px}#sugbox .tools{margin:10px 0 0}
 /* one recipe */
-.rhead{padding-block:clamp(12px,2.5vw,32px) 24px}.rhead .meta{opacity:1;color:var(--soft);font-size:18px}.rhead .plate{max-width:480px;justify-self:center}
-.card2{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.ings li{padding:9px 0}.stepper{border:0;background:var(--tint)}
-.steps li{font-size:20px;line-height:1.6;padding:0 52px 26px 0}.steps li::before{font-size:34px;font-weight:300;line-height:32px;top:0}
-.ledger dt::after{content:none}.ledger div{border-bottom:1px solid var(--line)}
-@media(min-width:760px){.facts .ledger{columns:2;column-gap:72px;display:block}.facts .ledger div{break-inside:avoid}}
+.rhead{padding-block:36px 0}.rhead.shot{grid-template-columns:minmax(0,1fr);gap:28px}.rhead .meta{opacity:1;color:var(--soft);font-size:17px;margin:8px 0 0}.tags{color:var(--soft)}.rhead .pic{border-radius:var(--r);order:0}.rhead .row{margin-top:24px}
+[data-view=recipe] .pad{padding-top:36px}.card2{grid-template-columns:minmax(0,1fr);gap:40px}
+.ings li{border:0;padding:5px 0;justify-content:flex-start}.ings li>span{margin-inline-end:0}.ings li>.ic{width:28px;height:28px}.ings small{font-size:15px}.ings li>.link,.ings li>button{margin-inline-start:auto}
+.stepper{border:0;margin-inline:-14px}.stepper output{min-width:58px}
+.steps li{padding:0 0 17px;font-size:19px;line-height:1.7}.steps li::before{content:none}
+.ledger div{padding:4px 0}.ledger dt::after{content:none}
 /* writing a recipe */
-.import .note{margin-top:18px}.import textarea,.import .note{max-width:760px}.import textarea{background:var(--card);color:inherit;border:1px solid var(--line);padding:18px 20px}#title{font-size:22px}.live{background:none;padding:0}.live.sec{position:static}
+.import{padding-block:36px}.import textarea{background:var(--card);color:inherit;border:1px solid var(--line);padding:16px}.import .note{margin-top:14px}
+.live{background:none;padding:0}.live.sec{position:static}.lines li>span:nth-child(2){flex:1}.chip{border-color:var(--line)}.bye{border:0}
+form .f,form .f legend{font-weight:400;color:var(--soft)}form .f>*:not(legend){color:var(--ink)}form .f .fine{color:var(--soft)}
 /* cooking */
-.prog{gap:5px}.prog i{height:4px;border-radius:2px}.stage .say{font-weight:300;font-size:clamp(28px,4.6vw,52px);line-height:1.35;max-width:22em}
-.need{gap:14px 30px}.need span{border:0;padding:0}.need .ic{width:36px;height:36px;vertical-align:middle}.cook .ings .ic{width:36px;height:36px}
-.cook .check input{border-color:var(--cooksoft)}.cook .check input:checked{background:var(--cookbtn)}.cook .check input:checked::after{border-color:var(--oncookbtn)}
-.cook .ask,.cook footer{border:0}.cook .btn.alt{box-shadow:inset 0 0 0 1.5px var(--cooksoft)}
-@media(max-width:760px){.top{padding-block:12px 8px}.top nav{gap:0}.card2{grid-template-columns:minmax(0,1fr)}
-.today{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:8px 40px}.today .plate{order:-1;width:min(78vw,340px);justify-self:center}.today .desc{margin-bottom:22px;font-size:18px}.today .when{margin-top:12px;font-size:18px}
-.rhead .plate{width:min(68vw,300px)}.pad{padding-top:20px}.tabs{gap:2px 20px}.tabs button{font-size:19px}.bar .tools input{flex-basis:100%}.bar .find{flex-basis:100%}.find select{flex:1 1 140px}
-.meal{margin-top:36px}.dishes{gap:20px;grid-template-columns:minmax(0,1fr)}.dish{grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center}.dish .plate{font-size:112px}.dish .txt{text-align:start;padding:0}.steps li{font-size:19px;padding-right:44px}}
+.prog{gap:4px}.prog i{border-radius:1px}.stage .say{font-size:clamp(27px,4vw,38px);line-height:1.5}.need{gap:10px 26px}.need span{border:0}.need .ic{width:32px;height:32px;vertical-align:middle}.cook .ings li{border:0}.cook .ask,.cook footer{border:0}.cook .btn.alt{box-shadow:inset 0 0 0 1px var(--cooksoft)}.cook h1{font-size:34px}.cook h2{color:var(--cooksoft)}
+.check input{appearance:none;width:24px;height:24px;padding:0;border:1.5px solid currentColor;border-radius:7px;background:none;display:grid;place-items:center}.check input:checked{background:currentColor}.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2px 2px 0;border-radius:1px;transform:rotate(45deg) translate(-1px,-1px)}.cook .check input:checked::after{border-color:var(--cook)}
+@media(min-width:900px){[data-view=pantry] main .wrap,[data-view=edit] main .wrap:has(.two){padding-inline:max(36px,calc((100% - 980px)/2))}#sugbox{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}}
+/* phone: the page names sit under the thumb, and on a recipe the same place holds the one thing to do next */
+@media(max-width:760px){
+.top:has(nav){position:fixed;inset:auto 0 0;z-index:10;padding-block:6px max(10px,env(safe-area-inset-bottom))}.top:has(nav) .brand{display:none}.top nav{justify-content:flex-start;gap:26px}.top nav button{padding:0}
+.foot{padding-bottom:96px}.pad{padding-bottom:36px}.jump{bottom:70px}.bye{bottom:60px}
+[data-view=recipe] .top{position:static;padding-block:14px 0}[data-view=recipe] .rhead{padding-top:26px}
+.rhead .row{margin:0}.btn.go{position:fixed;inset:auto 0 0;z-index:10;border-radius:0;text-align:start;padding:18px 36px max(20px,env(safe-area-inset-bottom));font-size:19px}}
