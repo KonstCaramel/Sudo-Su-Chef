@@ -32,9 +32,6 @@ input,textarea,select{background:var(--card);border:1px solid var(--line);border
 textarea{resize:vertical;line-height:1.65}
 .chip{border:1px solid var(--line);border-radius:var(--rb);padding:6px 16px;background:var(--card)}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.tabs{display:flex;gap:4px 26px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:22px}
-.tabs button{padding:8px 0;border-bottom:2px solid transparent;margin-bottom:-1px;font:var(--tw) 21px var(--title);color:var(--soft)}
-.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .meal{margin-top:40px}.meal>h2{margin-bottom:18px}
 .dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
 .dish{display:grid;text-align:start;padding:0;width:100%;align-content:start}
@@ -97,6 +94,7 @@ form .f{display:grid;gap:6px;font-weight:600;border:0;padding:0;margin:0}form .f
 .cook input:not([type=checkbox]),.cook textarea{background:transparent;color:inherit;border-color:var(--cooksoft)}.cook ::placeholder{color:var(--cooksoft);opacity:1}
 .stars button{font-size:34px;width:50px;color:var(--cookline)}.stars button.on{color:var(--cookbtn)}
 .toast{width:max-content;text-align:center;position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:var(--rb);z-index:40;max-width:92vw}
-@media(max-width:760px){.two,.rhead.shot{grid-template-columns:minmax(0,1fr)}.rhead.shot .pic{order:-1}.live{position:static}.top nav{width:100%;justify-content:space-between}.top nav button{padding:6px 2px}.brand{padding-top:2px}.tabs{gap:4px 20px}.jump{display:block;position:sticky;bottom:12px;width:100%;margin-top:20px}}
+@media(max-width:760px){.two,.rhead.shot{grid-template-columns:minmax(0,1fr)}.rhead.shot .pic{order:-1}.live{position:static}.top nav{width:100%;justify-content:space-between}.top nav button{padding:6px 2px}.brand{padding-top:2px}.jump{display:block;position:sticky;bottom:12px;width:100%;margin-top:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .foot{display:flex;gap:24px;justify-content:center;align-items:center}.foot a{color:inherit}.settings{max-width:680px}.settings .sec{margin-bottom:48px}.settings h2{margin-bottom:12px}.settings .btn{margin-top:14px}.settings a.brand,.top a.brand{color:inherit;text-decoration:none}.code{font-size:34px;letter-spacing:3px;margin:12px 0 0}#code{margin-top:20px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
